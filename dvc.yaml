@@ -1,0 +1,18 @@
+stages:
+  validate:
+    cmd: python src/data/validate.py
+    deps:
+      - src/data/validate.py
+      - data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  engineer:
+    cmd: python src/features/engineer.py
+    deps:
+      - src/features/engineer.py
+      - data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+    outs:
+      - data/processed/processed_churn_data.csv
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/processed_churn_data.csv
